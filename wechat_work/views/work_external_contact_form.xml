@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="work_external_contact_form" model="ir.ui.view">
+        <field name="name">wechat.work.external.contact.form</field>
+        <field name="model">wechat.work.external.contact</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="company_id"/>
+                            <field name="external_userid"/>
+                            <field name="name"/>
+                            <field name="type"/>
+                            <field name="gender"/>
+                        </group>
+                        <group string="企业信息">
+                            <field name="corp_name"/>
+                            <field name="position"/>
+                            <field name="unionid"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="关联">
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="同步">
+                            <field name="sync_state"/>
+                            <field name="last_sync_time"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="跟进成员">
+                            <field name="follow_user_ids"/>
+                        </page>
+                        <page string="客户标签">
+                            <field name="tag_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

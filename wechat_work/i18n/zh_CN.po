@@ -1,0 +1,376 @@
+# Chinese (Simplified) translation for wechat_work
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "WeChat Work 企业微信"
+msgstr "企业微信集成"
+
+msgid "启用企业微信"
+msgstr "启用企业微信"
+
+msgid "CorpID"
+msgstr "CorpID"
+
+msgid "AgentID"
+msgstr "AgentID"
+
+msgid "Secret"
+msgstr "Secret"
+
+msgid "启用消息推送"
+msgstr "启用消息推送"
+
+msgid "默认AgentID(推送用)"
+msgstr "默认AgentID(推送用)"
+
+msgid "启用事件接收"
+msgstr "启用事件接收"
+
+msgid "回调AESKey"
+msgstr "回调AESKey"
+
+msgid "回调Token"
+msgstr "回调Token"
+
+msgid "通讯录同步"
+msgstr "通讯录同步"
+
+msgid "通讯录Secret"
+msgstr "通讯录Secret"
+
+msgid "自动同步间隔(分钟)"
+msgstr "自动同步间隔(分钟)"
+
+msgid "企业微信部门"
+msgstr "企业微信部门"
+
+msgid "部门ID"
+msgstr "部门ID"
+
+msgid "上级部门"
+msgstr "上级部门"
+
+msgid "上级路径"
+msgstr "上级路径"
+
+msgid "完整路径"
+msgstr "完整路径"
+
+msgid "排序"
+msgstr "排序"
+
+msgid "层级"
+msgstr "层级"
+
+msgid "有效"
+msgstr "有效"
+
+msgid "同步状态"
+msgstr "同步状态"
+
+msgid "待同步"
+msgstr "待同步"
+
+msgid "同步中"
+msgstr "同步中"
+
+msgid "已同步"
+msgstr "已同步"
+
+msgid "同步失败"
+msgstr "同步失败"
+
+msgid "最后同步时间"
+msgstr "最后同步时间"
+
+msgid "同步错误"
+msgstr "同步错误"
+
+msgid "企业微信成员"
+msgstr "企业微信成员"
+
+msgid "UserID"
+msgstr "UserID"
+
+msgid "姓名"
+msgstr "姓名"
+
+msgid "所属部门"
+msgstr "所属部门"
+
+msgid "职位"
+msgstr "职位"
+
+msgid "手机号"
+msgstr "手机号"
+
+msgid "邮箱"
+msgstr "邮箱"
+
+msgid "UnionID"
+msgstr "UnionID"
+
+msgid "头像MediaID"
+msgstr "头像MediaID"
+
+msgid "头像URL"
+msgstr "头像URL"
+
+msgid "性别"
+msgstr "性别"
+
+msgid "别名"
+msgstr "别名"
+
+msgid "是否上级"
+msgstr "是否上级"
+
+msgid "是否激活"
+msgstr "是否激活"
+
+msgid "状态"
+msgstr "状态"
+
+msgid "已激活"
+msgstr "已激活"
+
+msgid "已禁用"
+msgstr "已禁用"
+
+msgid "未激活"
+msgstr "未激活"
+
+msgid "关联联系人"
+msgstr "关联联系人"
+
+msgid "关联用户"
+msgstr "关联用户"
+
+msgid "企业微信标签"
+msgstr "企业微信标签"
+
+msgid "标签ID"
+msgstr "标签ID"
+
+msgid "标签名"
+msgstr "标签名"
+
+msgid "标签类型"
+msgstr "标签类型"
+
+msgid "部门标签"
+msgstr "部门标签"
+
+msgid "自定义标签"
+msgstr "自定义标签"
+
+msgid "成员数"
+msgstr "成员数"
+
+msgid "标签成员"
+msgstr "标签成员"
+
+msgid "企业微信外部联系人"
+msgstr "企业微信外部联系人"
+
+msgid "ExternalUserID"
+msgstr "ExternalUserID"
+
+msgid "用户类型"
+msgstr "用户类型"
+
+msgid "微信用户"
+msgstr "微信用户"
+
+msgid "企业用户"
+msgstr "企业用户"
+
+msgid "企业名称"
+msgstr "企业名称"
+
+msgid "企业全称"
+msgstr "企业全称"
+
+msgid "跟进成员"
+msgstr "跟进成员"
+
+msgid "客户标签"
+msgstr "客户标签"
+
+msgid "企业微信消息"
+msgstr "企业微信消息"
+
+msgid "消息ID"
+msgstr "消息ID"
+
+msgid "消息类型"
+msgstr "消息类型"
+
+msgid "消息内容"
+msgstr "消息内容"
+
+msgid "接收成员"
+msgstr "接收成员"
+
+msgid "接收部门"
+msgstr "接收部门"
+
+msgid "接收标签"
+msgstr "接收标签"
+
+msgid "保密级别"
+msgstr "保密级别"
+
+msgid "保密消息"
+msgstr "保密消息"
+
+msgid "仅确认企业用户可查看"
+msgstr "仅确认企业用户可查看"
+
+msgid "仅在企业内可见"
+msgstr "仅在企业内可见"
+
+msgid "应用AgentID"
+msgstr "应用AgentID"
+
+msgid "发送时间"
+msgstr "发送时间"
+
+msgid "错误信息"
+msgstr "错误信息"
+
+msgid "查看数"
+msgstr "查看数"
+
+msgid "未读数"
+msgstr "未读数"
+
+msgid "企业微信群发消息"
+msgstr "企业微信群发消息"
+
+msgid "名称"
+msgstr "名称"
+
+msgid "发送类型"
+msgstr "发送类型"
+
+msgid "个人消息"
+msgstr "个人消息"
+
+msgid "群发消息"
+msgstr "群发消息"
+
+msgid "筛选方式"
+msgstr "筛选方式"
+
+msgid "全部成员"
+msgstr "全部成员"
+
+msgid "按标签"
+msgstr "按标签"
+
+msgid "按部门"
+msgstr "按部门"
+
+msgid "指定成员"
+msgstr "指定成员"
+
+msgid "目标标签"
+msgstr "目标标签"
+
+msgid "目标部门"
+msgstr "目标部门"
+
+msgid "发送人数"
+msgstr "发送人数"
+
+msgid "创建时间"
+msgstr "创建时间"
+
+msgid "企业微信消息日志"
+msgstr "企业微信消息日志"
+
+msgid "方向"
+msgstr "方向"
+
+msgid "接收"
+msgstr "接收"
+
+msgid "发送"
+msgstr "发送"
+
+msgid "发送者"
+msgstr "发送者"
+
+msgid "接收者"
+msgstr "接收者"
+
+msgid "事件类型"
+msgstr "事件类型"
+
+msgid "事件Key"
+msgstr "事件Key"
+
+msgid "时间"
+msgstr "时间"
+
+msgid "外部联系人ID"
+msgstr "外部联系人ID"
+
+msgid "待发送"
+msgstr "待发送"
+
+msgid "已发送"
+msgstr "已发送"
+
+msgid "WeChat Work User"
+msgstr "企业微信用户"
+
+msgid "可使用企业微信功能（消息推送、通讯录查看）"
+msgstr "可使用企业微信功能（消息推送、通讯录查看）"
+
+msgid "WeChat Work Admin"
+msgstr "企业微信管理员"
+
+msgid "可管理企业微信配置、同步通讯录"
+msgstr "可管理企业微信配置、同步通讯录"
+
+msgid "企业微信部门：按公司过滤"
+msgstr "企业微信部门：按公司过滤"
+
+msgid "企业微信成员：按公司过滤"
+msgstr "企业微信成员：按公司过滤"
+
+msgid "企业微信外部联系人：按公司过滤"
+msgstr "企业微信外部联系人：按公司过滤"
+
+msgid "企业微信标签：按公司过滤"
+msgstr "企业微信标签：按公司过滤"
+
+msgid "企业微信配置"
+msgstr "企业微信配置"
+
+msgid "消息推送"
+msgstr "消息推送"
+
+msgid "回调配置"
+msgstr "回调配置"
+
+msgid "企业微信：同步部门"
+msgstr "企业微信：同步部门"
+
+msgid "企业微信：同步成员"
+msgstr "企业微信：同步成员"
+
+msgid "企业微信：同步外部联系人"
+msgstr "企业微信：同步外部联系人"

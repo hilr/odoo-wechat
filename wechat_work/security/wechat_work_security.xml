@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- 所有认证用户可以使用企业微信功能 -->
+        <record id="group_wechat_work_user" model="res.groups">
+            <field name="name">WeChat Work User</field>
+            <field name="comment">可使用企业微信功能（消息推送、通讯录查看）</field>
+        </record>
+
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_wechat_work_user'))]"/>
+        </record>
+
+        <!-- 企业微信管理员组 -->
+        <record id="group_wechat_work_admin" model="res.groups">
+            <field name="name">WeChat Work Admin</field>
+            <field name="comment">可管理企业微信配置、同步通讯录</field>
+        </record>
+
+        <!-- 部门记录规则：公司内可见 -->
+        <record id="wechat_work_department_rule" model="ir.rule">
+            <field name="name">企业微信部门：按公司过滤</field>
+            <field name="model_id" ref="model_wechat_work_department"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="wechat_work_user_rule" model="ir.rule">
+            <field name="name">企业微信成员：按公司过滤</field>
+            <field name="model_id" ref="model_wechat_work_user"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="wechat_work_external_contact_rule" model="ir.rule">
+            <field name="name">企业微信外部联系人：按公司过滤</field>
+            <field name="model_id" ref="model_wechat_work_external_contact"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="wechat_work_tag_rule" model="ir.rule">
+            <field name="name">企业微信标签：按公司过滤</field>
+            <field name="model_id" ref="model_wechat_work_tag"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+    </data>
+</odoo>

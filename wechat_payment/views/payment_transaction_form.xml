@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Payment Transaction Form View with WeChat fields -->
+        <record id="view_payment_transaction_wechat_form" model="ir.ui.view">
+            <field name="name">payment.transaction.wechat.form</field>
+            <field name="model">payment.transaction</field>
+            <field name="inherit_id" ref="payment.transaction_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='transaction_details']" position="inside">
+                    <group string="WeChat Payment Info" name="wechat_info" invisible="provider_code != 'wechat'">
+                        <field name="wechat_transaction_id" readonly="1"/>
+                        <field name="wechat_trade_type" readonly="1"/>
+                        <field name="wechat_bank_type" readonly="1"/>
+                        <field name="wechat_trade_state" readonly="1"/>
+                    </group>
+                </xpath>
+
+                <xpath expr="//field[@name='state_message']" position="after">
+                    <field name="wechat_raw_response" readonly="1" invisible="provider_code != 'wechat'" groups="base.group_system"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Payment Transaction Tree View with WeChat fields -->
+        <record id="view_payment_transaction_wechat_tree" model="ir.ui.view">
+            <field name="name">payment.transaction.wechat.tree</field>
+            <field name="model">payment.transaction</field>
+            <field name="inherit_id" ref="payment.transaction_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='amount']" position="after">
+                    <field name="wechat_trade_type" optional="show" invisible="provider_code != 'wechat'"/>
+                    <field name="wechat_trade_state" optional="show" invisible="provider_code != 'wechat'"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

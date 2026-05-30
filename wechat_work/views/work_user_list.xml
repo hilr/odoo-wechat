@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="work_user_list" model="ir.ui.view">
+        <field name="name">wechat.work.user.list</field>
+        <field name="model">wechat.work.user</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="userid"/>
+                <field name="name"/>
+                <field name="position"/>
+                <field name="mobile"/>
+                <field name="email"/>
+                <field name="status"/>
+                <field name="partner_id"/>
+                <field name="sync_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="work_user_form" model="ir.ui.view">
+        <field name="name">wechat.work.user.form</field>
+        <field name="model">wechat.work.user</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="company_id"/>
+                            <field name="userid"/>
+                            <field name="name"/>
+                            <field name="position"/>
+                            <field name="mobile"/>
+                            <field name="email"/>
+                        </group>
+                        <group string="微信信息">
+                            <field name="status"/>
+                            <field name="gender"/>
+                            <field name="alias"/>
+                            <field name="wechat_unionid"/>
+                            <field name="isactivate"/>
+                            <field name="is_leader"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="关联">
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="同步">
+                            <field name="sync_state"/>
+                            <field name="last_sync_time"/>
+                            <field name="last_error"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="所属部门" name="departments">
+                            <field name="department_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

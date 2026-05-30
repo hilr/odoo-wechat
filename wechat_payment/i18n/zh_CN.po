@@ -1,0 +1,394 @@
+# Chinese (Simplified) translation for wechat_payment
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo WeChat Payment\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: wechat_payment
+#: model:payment.provider,name:wechat_payment.payment_provider_wechat
+msgid "WeChat Pay"
+msgstr "微信支付"
+
+#. module: wechat_payment
+#: model:ir.model,name:wechat_payment.model_payment_provider
+msgid "Payment Provider"
+msgstr "支付服务提供商"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_mch_id
+msgid "Merchant ID (mch_id)"
+msgstr "商户号(mch_id)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_mch_id.help
+msgid "微信支付商户号"
+msgstr "微信支付商户号"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_api_key
+msgid "API Key (v2)"
+msgstr "API密钥(v2)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_api_key.help
+msgid "微信支付APIv2密钥(用于MD5/HMAC-SHA256签名)"
+msgstr "微信支付APIv2密钥(用于MD5/HMAC-SHA256签名)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_api_v3_key
+msgid "API v3 Key"
+msgstr "API v3密钥"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_api_v3_key.help
+msgid "微信支付APIv3密钥(用于AES-256-GCM解密)"
+msgstr "微信支付APIv3密钥(用于AES-256-GCM解密)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_cert_path
+msgid "API Certificate Path"
+msgstr "API证书路径"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_cert_path.help
+msgid "API证书路径(apiclient_cert.pem)"
+msgstr "API证书路径(apiclient_cert.pem)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_key_path
+msgid "API Private Key Path"
+msgstr "API私钥路径"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_key_path.help
+msgid "API私钥路径(apiclient_key.pem)"
+msgstr "API私钥路径(apiclient_key.pem)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_app_id
+msgid "Linked AppID"
+msgstr "关联AppID"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_app_id.help
+msgid "关联的公众号AppID(用于JSAPI支付)"
+msgstr "关联的公众号AppID(用于JSAPI支付)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_sub_appid
+msgid "Sub AppID"
+msgstr "子商户AppID"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_sub_appid.help
+msgid "子商户关联的AppID"
+msgstr "子商户关联的AppID"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_sub_mch_id
+msgid "Sub Merchant ID"
+msgstr "子商户号"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_sub_mch_id.help
+msgid "子商户商户号"
+msgstr "子商户商户号"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_sandbox_mode
+msgid "Sandbox Mode"
+msgstr "沙箱模式"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_sandbox_mode.help
+msgid "使用微信支付沙箱环境"
+msgstr "使用微信支付沙箱环境"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_fee_type
+msgid "Fee Type"
+msgstr "币种"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_fee_type.help
+msgid "标价币种,默认CNY"
+msgstr "标价币种,默认CNY"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_settle_type
+msgid "Settlement Type"
+msgstr "结算方式"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_provider,wechat_settle_type:auto
+msgid "自动结算"
+msgstr "自动结算"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_provider,wechat_settle_type:manual
+msgid "手动结算"
+msgstr "手动结算"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_api_version
+msgid "API Version"
+msgstr "API版本"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_provider,wechat_api_version:v2
+msgid "API v2 (MD5/HMAC-SHA256)"
+msgstr "API v2 (MD5/HMAC-SHA256)"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_provider,wechat_api_version:v3
+msgid "API v3 (RSA/AES)"
+msgstr "API v3 (RSA/AES)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_enable_jsapi
+msgid "Enable JSAPI"
+msgstr "启用JSAPI"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_enable_jsapi.help
+msgid "启用JSAPI支付"
+msgstr "启用JSAPI支付"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_enable_native
+msgid "Enable Native QR"
+msgstr "启用Native二维码"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_enable_native.help
+msgid "启用Native二维码支付"
+msgstr "启用Native二维码支付"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_enable_h5
+msgid "Enable H5"
+msgstr "启用H5"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_enable_h5.help
+msgid "启用H5支付"
+msgstr "启用H5支付"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_enable_app
+msgid "Enable APP"
+msgstr "启用APP"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_provider__wechat_enable_app.help
+msgid "启用APP支付"
+msgstr "启用APP支付"
+
+#. module: wechat_payment
+#: model:ir.model,name:wechat_payment.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "支付交易"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_transaction_id
+msgid "WeChat Transaction ID"
+msgstr "微信订单号"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_transaction_id.help
+msgid "微信支付订单号"
+msgstr "微信支付订单号"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_trade_type
+msgid "Trade Type"
+msgstr "交易类型"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_type:NATIVE
+msgid "Native扫码支付"
+msgstr "Native扫码支付"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_type:JSAPI
+msgid "JSAPI公众号支付"
+msgstr "JSAPI公众号支付"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_type:H5
+msgid "H5支付"
+msgstr "H5支付"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_type:APP
+msgid "APP支付"
+msgstr "APP支付"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_type:MICROPAY
+msgid "付款码支付"
+msgstr "付款码支付"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_bank_type
+msgid "Bank Type"
+msgstr "银行类型"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_bank_type.help
+msgid "银行类型"
+msgstr "银行类型"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_attach
+msgid "Attach Data"
+msgstr "附加数据"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_attach.help
+msgid "附加数据(自定义参数)"
+msgstr "附加数据(自定义参数)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_out_trade_no
+msgid "Out Trade No"
+msgstr "商户订单号"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_out_trade_no.help
+msgstr "商户订单号(对应Odoo的reference)"
+msgstr "商户订单号(对应Odoo的reference)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_total_fee
+msgid "Total Fee (fen)"
+msgstr "总金额(分)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_total_fee.help
+msgid "总金额(单位:分)"
+msgstr "总金额(单位:分)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_cash_fee
+msgid "Cash Fee (fen)"
+msgstr "现金支付金额(分)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_cash_fee.help
+msgid "现金支付金额(单位:分)"
+msgstr "现金支付金额(单位:分)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_coupon_count
+msgid "Coupon Count"
+msgstr "优惠券数量"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_coupon_count.help
+msgid "优惠券数量"
+msgstr "优惠券数量"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_coupon_fee
+msgid "Coupon Fee (fen)"
+msgstr "优惠券金额(分)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_coupon_fee.help
+msgid "优惠券金额(单位:分)"
+msgstr "优惠券金额(单位:分)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_fee_type
+msgid "Fee Type"
+msgstr "币种"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_rate
+msgid "Exchange Rate"
+msgstr "汇率"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_rate.help
+msgid "汇率(外币时使用)"
+msgstr "汇率(外币时使用)"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_trade_state
+msgid "Trade State"
+msgstr "交易状态"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_state:TRADE_WAIT
+msgid "等待支付"
+msgstr "等待支付"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_state:BUYER_PAYING
+msgid "用户支付中"
+msgstr "用户支付中"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_state:TRADE_PENDING
+msgid "支付处理中"
+msgstr "支付处理中"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_state:TRADE_SUCCESS
+msgid "支付成功"
+msgstr "支付成功"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_state:REFUND
+msgid "部分退款"
+msgstr "部分退款"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_state:REFUND_CLOSE
+msgid "退款关闭"
+msgstr "退款关闭"
+
+#. module: wechat_payment
+#: model:ir.model.fields.selection,wechat_payment,payment_transaction,wechat_trade_state:CLOSED
+msgid "交易关闭"
+msgstr "交易关闭"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_raw_response
+msgid "Raw Response"
+msgstr "原始响应"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_raw_response.help
+msgid "微信支付原始响应"
+msgstr "微信支付原始响应"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_is_sandbox
+msgid "Sandbox Transaction"
+msgstr "沙箱交易"
+
+#. module: wechat_payment
+#: model:ir.model.fields,field_description:wechat_payment.field_payment_transaction__wechat_is_sandbox.help
+msgid "是否为沙箱环境交易"
+msgstr "是否为沙箱环境交易"
+
+#. module: wechat_payment
+#: model:res.groups,name:wechat_payment.group_wechat_payment_user
+msgid "WeChat Payment User"
+msgstr "微信支付用户"
+
+#. module: wechat_payment
+#: model:res.groups,name:wechat_payment.group_wechat_payment_manager
+msgid "WeChat Payment Manager"
+msgstr "微信支付管理员"

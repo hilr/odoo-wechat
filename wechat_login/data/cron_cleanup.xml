@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 清理过期的扫码会话 (每5分钟) -->
+    <record id="ir_cron_wechat_login_cleanup" model="ir.cron">
+        <field name="name">微信登录：清理过期扫码会话</field>
+        <field name="model_id" ref="model_wechat_login_qr_session"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_cleanup_expired_sessions()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+        <field name="numbercall">-1</field>
+    </record>
+</odoo>

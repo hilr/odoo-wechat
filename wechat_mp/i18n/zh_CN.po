@@ -1,0 +1,465 @@
+# Chinese (Simplified) translation for wechat_mp
+# Copyright (C) 2024
+# This file is distributed under the same license as the wechat_mp package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo WeChat MP\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: wechat_mp
+msgid "WeChat Public Account"
+msgstr "微信公众号"
+
+#. module: wechat_mp
+msgid "公众号关键字自动回复规则"
+msgstr "Message Rule"
+
+#. module: wechat_mp
+msgid "规则名称"
+msgstr "Rule Name"
+
+#. module: wechat_mp
+msgid "公司"
+msgstr "Company"
+
+#. module: wechat_mp
+msgid "关键字"
+msgstr "Keyword"
+
+#. module: wechat_mp
+msgid "匹配方式"
+msgstr "Match Type"
+
+#. module: wechat_mp
+msgid "精确匹配"
+msgstr "Exact Match"
+
+#. module: wechat_mp
+msgid "模糊匹配"
+msgstr "Fuzzy Match"
+
+#. module: wechat_mp
+msgid "正则匹配"
+msgstr "Regex Match"
+
+#. module: wechat_mp
+msgid "回复类型"
+msgstr "Reply Type"
+
+#. module: wechat_mp
+msgid "文本消息"
+msgstr "Text Message"
+
+#. module: wechat_mp
+msgid "图片消息"
+msgstr "Image Message"
+
+#. module: wechat_mp
+msgid "语音消息"
+msgstr "Voice Message"
+
+#. module: wechat_mp
+msgid "视频消息"
+msgstr "Video Message"
+
+#. module: wechat_mp
+msgid "音乐消息"
+msgstr "Music Message"
+
+#. module: wechat_mp
+msgid "图文消息"
+msgstr "News Message"
+
+#. module: wechat_mp
+msgid "回复内容"
+msgstr "Reply Content"
+
+#. module: wechat_mp
+msgid "媒体ID"
+msgstr "Media ID"
+
+#. module: wechat_mp
+msgid "标题"
+msgstr "Title"
+
+#. module: wechat_mp
+msgid "描述"
+msgstr "Description"
+
+#. module: wechat_mp
+msgid "链接地址"
+msgstr "URL"
+
+#. module: wechat_mp
+msgid "缩略图media_id"
+msgstr "Thumb Media ID"
+
+#. module: wechat_mp
+msgid "优先级"
+msgstr "Priority"
+
+#. module: wechat_mp
+msgid "启用"
+msgstr "Active"
+
+#. module: wechat_mp
+msgid "回复次数"
+msgstr "Reply Count"
+
+#. module: wechat_mp
+msgid "最后触发时间"
+msgstr "Last Trigger Time"
+
+#. module: wechat_mp
+msgid "公众号自定义菜单"
+msgstr "Custom Menu"
+
+#. module: wechat_mp
+msgid "菜单名称"
+msgstr "Menu Name"
+
+#. module: wechat_mp
+msgid "菜单JSON"
+msgstr "Menu JSON"
+
+#. module: wechat_mp
+msgid "同步状态"
+msgstr "Sync Status"
+
+#. module: wechat_mp
+msgid "待同步"
+msgstr "Pending"
+
+#. module: wechat_mp
+msgid "同步中"
+msgstr "Syncing"
+
+#. module: wechat_mp
+msgid "已同步"
+msgstr "Synced"
+
+#. module: wechat_mp
+msgid "同步失败"
+msgstr "Failed"
+
+#. module: wechat_mp
+msgid "最后同步时间"
+msgstr "Last Sync Time"
+
+#. module: wechat_mp
+msgid "最后错误"
+msgstr "Last Error"
+
+#. module: wechat_mp
+msgid "公众号模板消息"
+msgstr "Template Message"
+
+#. module: wechat_mp
+msgid "模板名称"
+msgstr "Template Name"
+
+#. module: wechat_mp
+msgid "模板代码"
+msgstr "Template Code"
+
+#. module: wechat_mp
+msgid "微信模板ID"
+msgstr "WeChat Template ID"
+
+#. module: wechat_mp
+msgid "数据格式"
+msgstr "Data Schema"
+
+#. module: wechat_mp
+msgid "主题色"
+msgstr "Primary Color"
+
+#. module: wechat_mp
+msgid "发送次数"
+msgstr "Send Count"
+
+#. module: wechat_mp
+msgid "最后发送时间"
+msgstr "Last Send Time"
+
+#. module: wechat_mp
+msgid "公众号群发消息"
+msgstr "Mass Message"
+
+#. module: wechat_mp
+msgid "消息名称"
+msgstr "Message Name"
+
+#. module: wechat_mp
+msgid "消息类型"
+msgstr "Message Type"
+
+#. module: wechat_mp
+msgid "文本"
+msgstr "Text"
+
+#. module: wechat_mp
+msgid "图片"
+msgstr "Image"
+
+#. module: wechat_mp
+msgid "语音"
+msgstr "Voice"
+
+#. module: wechat_mp
+msgid "图文"
+msgstr "News"
+
+#. module: wechat_mp
+msgid "消息内容"
+msgstr "Message Content"
+
+#. module: wechat_mp
+msgid "缩略图ID"
+msgstr "Thumb Media ID"
+
+#. module: wechat_mp
+msgid "用户筛选条件"
+msgstr "User Filter"
+
+#. module: wechat_mp
+msgid "计划发送时间"
+msgstr "Scheduled Date"
+
+#. module: wechat_mp
+msgid "实际发送时间"
+msgstr "Sent Date"
+
+#. module: wechat_mp
+msgid "状态"
+msgstr "State"
+
+#. module: wechat_mp
+msgid "草稿"
+msgstr "Draft"
+
+#. module: wechat_mp
+msgid "已计划"
+msgstr "Scheduled"
+
+#. module: wechat_mp
+msgid "发送中"
+msgstr "Sending"
+
+#. module: wechat_mp
+msgid "已发送"
+msgstr "Sent"
+
+#. module: wechat_mp
+msgid "发送失败"
+msgstr "Failed"
+
+#. module: wechat_mp
+msgid "错误信息"
+msgstr "Error Message"
+
+#. module: wechat_mp
+msgid "发送总数"
+msgstr "Total Sent"
+
+#. module: wechat_mp
+msgid "打开数"
+msgstr "Opened"
+
+#. module: wechat_mp
+msgid "点击数"
+msgstr "Clicked"
+
+#. module: wechat_mp
+msgid "微信消息ID"
+msgstr "WeChat Message ID"
+
+#. module: wechat_mp
+msgid "公众号用户"
+msgstr "MP User"
+
+#. module: wechat_mp
+msgid "用户组ID"
+msgstr "Group ID"
+
+#. module: wechat_mp
+msgid "用户组名称"
+msgstr "Group Name"
+
+#. module: wechat_mp
+msgid "关注场景"
+msgstr "Subscribe Scene"
+
+#. module: wechat_mp
+msgid "场景二维码参数"
+msgstr "QR Scene"
+
+#. module: wechat_mp
+msgid "场景二维码字符串"
+msgstr "QR Scene String"
+
+#. module: wechat_mp
+msgid "员工备注"
+msgstr "Remark"
+
+#. module: wechat_mp
+msgid "用户标签"
+msgstr "Tags"
+
+#. module: wechat_mp
+msgid "消息数"
+msgstr "Message Count"
+
+#. module: wechat_mp
+msgid "最后消息时间"
+msgstr "Last Message Time"
+
+#. module: wechat_mp
+msgid "公众号消息日志"
+msgstr "Message Log"
+
+#. module: wechat_mp
+msgid "事件类型"
+msgstr "Event Type"
+
+#. module: wechat_mp
+msgid "事件Key"
+msgstr "Event Key"
+
+#. module: wechat_mp
+msgid "纬度"
+msgstr "Latitude"
+
+#. module: wechat_mp
+msgid "经度"
+msgstr "Longitude"
+
+#. module: wechat_mp
+msgid "地图缩放比例"
+msgstr "Map Scale"
+
+#. module: wechat_mp
+msgid "位置标签"
+msgstr "Location Label"
+
+#. module: wechat_mp
+msgid "链接标题"
+msgstr "Link Title"
+
+#. module: wechat_mp
+msgid "链接描述"
+msgstr "Link Description"
+
+#. module: wechat_mp
+msgid "语音格式"
+msgstr "Voice Format"
+
+#. module: wechat_mp
+msgid "语音识别结果"
+msgstr "Speech Recognition"
+
+#. module: wechat_mp
+msgid "精度"
+msgstr "Precision"
+
+#. module: wechat_mp
+msgid "发送用户"
+msgstr "User"
+
+#. module: wechat_mp
+msgid "回复类型"
+msgstr "Reply Type"
+
+#. module: wechat_mp
+msgid "消息UUID"
+msgstr "Message UUID"
+
+#. module: wechat_mp
+msgid "原始XML"
+msgstr "Raw XML"
+
+#. module: wechat_mp
+msgid "已处理"
+msgstr "Processed"
+
+#. module: wechat_mp
+msgid "微信公众号设置"
+msgstr "WeChat MP Settings"
+
+#. module: wechat_mp
+msgid "启用自动回复"
+msgstr "Enable Auto Reply"
+
+#. module: wechat_mp
+msgid "启用关键字回复"
+msgstr "Enable Keyword Reply"
+
+#. module: wechat_mp
+msgid "默认回复内容"
+msgstr "Default Reply Content"
+
+#. module: wechat_mp
+msgid "启用自定义菜单"
+msgstr "Enable Custom Menu"
+
+#. module: wechat_mp
+msgid "启用模板消息"
+msgstr "Enable Template Message"
+
+#. module: wechat_mp
+msgid "默认模板ID"
+msgstr "Default Template ID"
+
+#. module: wechat_mp
+msgid "记录所有消息"
+msgstr "Log All Messages"
+
+#. module: wechat_mp
+msgid "自动创建用户"
+msgstr "Auto Create User"
+
+#. module: wechat_mp
+msgid "跳转到指定URL"
+msgstr "View"
+
+#. module: wechat_mp
+msgid "点击事件"
+msgstr "Click"
+
+#. module: wechat_mp
+msgid "小程序"
+msgstr "Miniprogram"
+
+#. module: wechat_mp
+msgid "扫码推送"
+msgstr "Scan Code Push"
+
+#. module: wechat_mp
+msgid "扫码提示"
+msgstr "Scan Code Wait Message"
+
+#. module: wechat_mp
+msgid "系统拍照"
+msgstr "System Photo"
+
+#. module: wechat_mp
+msgid "拍照或相册"
+msgstr "Photo or Album"
+
+#. module: wechat_mp
+msgid "微信相册"
+msgstr "WeChat Album"
+
+#. module: wechat_mp
+msgid "位置选择"
+msgstr "Location Select"

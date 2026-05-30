@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- MP User List View -->
+    <record id="wechat_mp_user_list" model="ir.ui.view">
+        <field name="name">wechat.mp.user.list</field>
+        <field name="model">wechat.mp.user</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="wechat_nickname"/>
+                <field name="company_id"/>
+                <field name="wechat_subscribe"/>
+                <field name="group_id"/>
+                <field name="subscribe_scene"/>
+                <field name="wechat_subscribe_time"/>
+                <field name="message_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- MP User Form View -->
+    <record id="wechat_mp_user_form" model="ir.ui.view">
+        <field name="name">wechat.mp.user.form</field>
+        <field name="model">wechat.mp.user</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="company_id"/>
+                            <field name="name"/>
+                            <field name="wechat_nickname" readonly="1"/>
+                            <field name="wechat_openid" readonly="1"/>
+                            <field name="wechat_unionid" readonly="1"/>
+                        </group>
+                        <group string="关注状态">
+                            <field name="wechat_subscribe"/>
+                            <field name="wechat_subscribe_time"/>
+                            <field name="subscribe_scene"/>
+                        </group>
+                    </group>
+
+                    <group string="用户组">
+                        <group>
+                            <field name="group_id"/>
+                            <field name="group_name"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="remark"/>
+                        </group>
+                    </group>
+
+                    <group string="场景二维码">
+                        <group>
+                            <field name="qr_scene"/>
+                            <field name="qr_scene_str"/>
+                        </group>
+                    </group>
+
+                    <group string="头像">
+                        <field name="wechat_headimg" readonly="1"/>
+                    </group>
+
+                    <group string="统计">
+                        <group>
+                            <field name="message_count" readonly="1"/>
+                            <field name="last_message_time" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View for MP Users -->
+    <record id="wechat_mp_user_search" model="ir.ui.view">
+        <field name="name">wechat.mp.user.search</field>
+        <field name="model">wechat.mp.user</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="wechat_nickname"/>
+                <field name="wechat_openid"/>
+                <field name="company_id"/>
+                <field name="group_id"/>
+                <filter string="已关注" name="subscribed" domain="[('wechat_subscribe', '=', 'subscribed')]"/>
+                <filter string="未关注" name="unsubscribed" domain="[('wechat_subscribe', '=', 'unsubscribed')]"/>
+                <group expand="0" string="分组">
+                    <filter string="公司" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="关注状态" name="group_subscribe" context="{'group_by': 'wechat_subscribe'}"/>
+                    <filter string="用户组" name="group_group" context="{'group_by': 'group_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action for MP Users -->
+    <record id="wechat_mp_user_action" model="ir.actions.act_window">
+        <field name="name">公众号用户</field>
+        <field name="res_model">wechat.mp.user</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_subscribed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                还没有公众号用户
+            </p>
+            <p>
+                用户关注公众号后会自动创建用户记录。
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu for MP Users -->
+    <menuitem id="wechat_mp_user_menu"
+              name="公众号用户"
+              parent="wechat_base.wechat_menu_root"
+              action="wechat_mp_user_action"
+              sequence="10"/>
+</odoo>

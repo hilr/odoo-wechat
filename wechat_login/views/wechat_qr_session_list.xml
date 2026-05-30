@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wechat_login_qr_session_list" model="ir.ui.view">
+        <field name="name">wechat.login.qr.session.list</field>
+        <field name="model">wechat.login.qr.session</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="state_token"/>
+                <field name="state"/>
+                <field name="company_id"/>
+                <field name="scan_partner_id"/>
+                <field name="confirm_user_id"/>
+                <field name="create_date"/>
+                <field name="expire_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="wechat_login_qr_session_form" model="ir.ui.view">
+        <field name="name">wechat.login.qr.session.form</field>
+        <field name="model">wechat.login.qr.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="state_token"/>
+                            <field name="state"/>
+                            <field name="redirect_url"/>
+                            <field name="company_id"/>
+                            <field name="expire_seconds"/>
+                            <field name="expire_time"/>
+                            <field name="create_date" readonly="1"/>
+                        </group>
+                        <group string="扫码信息">
+                            <field name="scan_partner_id"/>
+                            <field name="scan_openid"/>
+                            <field name="scan_nickname"/>
+                            <field name="scan_time"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="登录确认">
+                            <field name="confirm_user_id"/>
+                            <field name="confirm_time"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 菜单 -->
+    <menuitem id="menu_wechat_login_root"
+              name="微信登录"
+              parent="base.menu_administration"
+              sequence="90"/>
+    <menuitem id="menu_wechat_login_qr_session"
+              name="扫码会话"
+              parent="menu_wechat_login_root"
+              action="wechat_login.action_qr_session"/>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Company Tree View with WeChat AppID -->
+        <record id="view_company_wechat_tree" model="ir.ui.view">
+            <field name="name">res.company.wechat.tree</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="wechat_app_id" optional="show"/>
+                    <field name="wechat_access_token" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Search View for Company with WeChat filter -->
+        <record id="view_company_wechat_search" model="ir.ui.view">
+            <field name="name">res.company.wechat.search</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='inactive']" position="before">
+                    <filter string="已配置WeChat" name="wechat_configured" domain="[('wechat_app_id', '!=', False)]"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

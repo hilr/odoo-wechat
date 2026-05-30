@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Company Form View with WeChat Configuration -->
+        <record id="view_company_wechat_form" model="ir.ui.view">
+            <field name="name">res.company.wechat.form</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="WeChat" name="wechat_config" groups="base.group_system">
+                        <group string="基本配置" name="wechat_basic_config">
+                            <group string="公众号设置" name="wechat_mp_settings">
+                                <field name="wechat_app_id" widget="char" class="o_col_readonly"/>
+                                <field name="wechat_app_secret" password="True"/>
+                                <field name="wechat_token"/>
+                                <field name="wechat_aes_key"/>
+                            </group>
+                            <group string="API状态" name="wechat_api_status">
+                                <field name="wechat_token_auto_refresh"/>
+                                <field name="wechat_access_token" readonly="1"/>
+                                <field name="wechat_token_expire" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="WebHook配置" name="wechat_webhook_config">
+                            <group>
+                                <div class="o_row">
+                                    <label string="WebHook URL" style="font-weight:bold;"/>
+                                    <field name="id" invisible="1"/>
+                                    <span class="text-muted">
+                                        /wechat/webhook/<field name="id" readonly="1" class="oe_inline"/> (供微信后台配置使用)
+                                    </span>
+                                </div>
+                                <div class="alert alert-info" style="margin-top:10px;" role="alert">
+                                    <p>请将此URL配置到微信公众平台的服务器配置中。</p>
+                                    <p>Token和EncodingAESKey应与上方配置保持一致。</p>
+                                </div>
+                            </group>
+                        </group>
+                        <group string="测试连接" name="wechat_test_connection">
+                            <group>
+                                <button name="action_test_wechat_connection" string="测试连接" type="object" class="btn-primary"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 部门列表 -->
+    <record id="work_department_list" model="ir.ui.view">
+        <field name="name">wechat.work.department.list</field>
+        <field name="model">wechat.work.department</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="department_id"/>
+                <field name="name"/>
+                <field name="full_path"/>
+                <field name="parent_id"/>
+                <field name="order"/>
+                <field name="sync_state"/>
+                <field name="last_sync_time"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 部门表单 -->
+    <record id="work_department_form" model="ir.ui.view">
+        <field name="name">wechat.work.department.form</field>
+        <field name="model">wechat.work.department</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="company_id"/>
+                            <field name="department_id"/>
+                            <field name="name"/>
+                            <field name="parent_id" context="{'company_id': company_id}"/>
+                            <field name="order"/>
+                        </group>
+                        <group string="同步信息">
+                            <field name="active"/>
+                            <field name="sync_state"/>
+                            <field name="last_sync_time"/>
+                            <field name="last_error"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="full_path" readonly="1"/>
+                    </group>
+                    <footer>
+                        <button name="_sync_from_wechat" string="从微信同步" type="object"
+                                class="btn-primary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 成员列表 -->
+    <record id="work_user_list" model="ir.ui.view">
+        <field name="name">wechat.work.user.list</field>
+        <field name="model">wechat.work.user</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="userid"/>
+                <field name="name"/>
+                <field name="position"/>
+                <field name="mobile"/>
+                <field name="email"/>
+                <field name="status"/>
+                <field name="partner_id"/>
+                <field name="sync_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 成员表单 -->
+    <record id="work_user_form" model="ir.ui.view">
+        <field name="name">wechat.work.user.form</field>
+        <field name="model">wechat.work.user</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="company_id"/>
+                            <field name="userid"/>
+                            <field name="name"/>
+                            <field name="position"/>
+                            <field name="mobile"/>
+                            <field name="email"/>
+                        </group>
+                        <group string="微信信息">
+                            <field name="status"/>
+                            <field name="gender"/>
+                            <field name="alias"/>
+                            <field name="wechat_unionid"/>
+                            <field name="avatar_url"/>
+                            <field name="is_leader"/>
+                            <field name="isactivate"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="关联">
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="同步">
+                            <field name="sync_state"/>
+                            <field name="last_sync_time"/>
+                            <field name="last_error"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="所属部门" name="departments">
+                            <field name="department_ids"/>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <button name="action_sync_single" string="同步此成员" type="object"
+                                class="btn-primary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 标签列表 -->
+    <record id="work_tag_list" model="ir.ui.view">
+        <field name="name">wechat.work.tag.list</field>
+        <field name="model">wechat.work.tag</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="tagid"/>
+                <field name="tagname"/>
+                <field name="tag_type"/>
+                <field name="user_count"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 标签表单 -->
+    <record id="work_tag_form" model="ir.ui.view">
+        <field name="name">wechat.work.tag.form</field>
+        <field name="model">wechat.work.tag</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="tagid"/>
+                        <field name="tagname"/>
+                        <field name="tag_type"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="标签成员" name="members">
+                            <field name="work_user_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 外部联系人列表 -->
+    <record id="work_external_contact_list" model="ir.ui.view">
+        <field name="name">wechat.work.external.contact.list</field>
+        <field name="model">wechat.work.external.contact</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="external_userid"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="corp_name"/>
+                <field name="mobile"/>
+                <field name="partner_id"/>
+                <field name="sync_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 外部联系人表单 -->
+    <record id="work_external_contact_form" model="ir.ui.view">
+        <field name="name">wechat.work.external.contact.form</field>
+        <field name="model">wechat.work.external.contact</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="company_id"/>
+                            <field name="external_userid"/>
+                            <field name="name"/>
+                            <field name="type"/>
+                            <field name="gender"/>
+                            <field name="avatar"/>
+                        </group>
+                        <group string="企业信息">
+                            <field name="corp_name"/>
+                            <field name="corp_full_name"/>
+                            <field name="position"/>
+                            <field name="unionid"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="关联">
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="同步">
+                            <field name="sync_state"/>
+                            <field name="last_sync_time"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="跟进成员" name="followers">
+                            <field name="follow_user_ids"/>
+                        </page>
+                        <page string="客户标签" name="tags">
+                            <field name="tag_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 消息记录列表 -->
+    <record id="work_message_list" model="ir.ui.view">
+        <field name="name">wechat.work.message.list</field>
+        <field name="model">wechat.work.message</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="msgid"/>
+                <field name="msg_type"/>
+                <field name="content"/>
+                <field name="state"/>
+                <field name="sent_time"/>
+                <field name="agent_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 消息记录表单 -->
+    <record id="work_message_form" model="ir.ui.view">
+        <field name="name">wechat.work.message.form</field>
+        <field name="model">wechat.work.message</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="msgid"/>
+                            <field name="msg_type"/>
+                            <field name="safe"/>
+                            <field name="agent_id"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="sent_time"/>
+                            <field name="stats_view"/>
+                            <field name="stats_red"/>
+                            <field name="error_msg"/>
+                        </group>
+                    </group>
+                    <field name="content"/>
+                    <group>
+                        <group>
+                            <field name="user_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="department_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="_send_message" string="发送" type="object"
+                                class="btn-primary" invisible="state != 'draft'"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 群发消息列表 -->
+    <record id="work_mass_message_list" model="ir.ui.view">
+        <field name="name">wechat.work.mass.message.list</field>
+        <field name="model">wechat.work.mass.message</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="msg_type"/>
+                <field name="send_type"/>
+                <field name="filter_type"/>
+                <field name="state"/>
+                <field name="sent_count"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 群发消息表单 -->
+    <record id="work_mass_message_form" model="ir.ui.view">
+        <field name="name">wechat.work.mass.message.form</field>
+        <field name="model">wechat.work.mass.message</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="name"/>
+                            <field name="msg_type"/>
+                            <field name="send_type"/>
+                            <field name="filter_type"/>
+                        </group>
+                        <group>
+                            <field name="agent_id"/>
+                            <field name="media_id"/>
+                            <field name="state"/>
+                            <field name="sent_count"/>
+                            <field name="sent_date"/>
+                            <field name="error_msg"/>
+                        </group>
+                    </group>
+                    <field name="content"/>
+                    <group invisible="filter_type != 'all'"/>
+                    <group invisible="filter_type not in ('tag', 'department', 'user')">
+                        <field name="tag_ids" invisible="filter_type != 'tag'"/>
+                        <field name="department_ids" invisible="filter_type != 'department'"/>
+                        <field name="user_ids" invisible="filter_type != 'user'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- 所有认证用户可以使用扫码登录功能 -->
+        <record id="group_wechat_login_user" model="res.groups">
+            <field name="name">WeChat Login User</field>
+            <field name="comment">可使用微信扫码登录 Odoo</field>
+        </record>
+
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_wechat_login_user'))]"/>
+        </record>
+
+        <!-- 扫码登录会话记录规则：用户只能看到自己生成的会话 -->
+        <record id="wechat_login_qr_session_rule_own" model="ir.rule">
+            <field name="name">WeChat QR Session: 只能看自己的会话</field>
+            <field name="model_id" ref="model_wechat_login_qr_session"/>
+            <field name="domain_force">[('generate_user_id', '=', user.id)]</field>
+        </record>
+
+    </data>
+</odoo>

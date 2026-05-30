@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="work_mass_message_list" model="ir.ui.view">
+        <field name="name">wechat.work.mass.message.list</field>
+        <field name="model">wechat.work.mass.message</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="msg_type"/>
+                <field name="send_type"/>
+                <field name="filter_type"/>
+                <field name="state"/>
+                <field name="sent_count"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="work_mass_message_form" model="ir.ui.view">
+        <field name="name">wechat.work.mass.message.form</field>
+        <field name="model">wechat.work.mass.message</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="name"/>
+                            <field name="msg_type"/>
+                            <field name="send_type"/>
+                            <field name="filter_type"/>
+                        </group>
+                        <group>
+                            <field name="agent_id"/>
+                            <field name="media_id"/>
+                            <field name="state"/>
+                            <field name="sent_count"/>
+                            <field name="sent_date"/>
+                            <field name="error_msg"/>
+                        </group>
+                    </group>
+                    <field name="content"/>
+                    <group invisible="filter_type not in ('tag', 'department', 'user')">
+                        <field name="tag_ids" invisible="filter_type != 'tag'"/>
+                        <field name="department_ids" invisible="filter_type != 'department'"/>
+                        <field name="user_ids" invisible="filter_type != 'user'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

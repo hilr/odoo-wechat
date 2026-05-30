@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 设置表单 -->
+    <record id="wechat_work_res_config_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.view.wechat.work</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-key="wechat_work">
+                    <h2>企业微信配置</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6">
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_enabled"/>
+                                        <div class="col-8">
+                                            <field name="work_enabled"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_corp_id"/>
+                                        <div class="col-8">
+                                            <field name="work_corp_id"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_agent_id"/>
+                                        <div class="col-8">
+                                            <field name="work_agent_id"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_corp_secret"/>
+                                        <div class="col-8">
+                                            <field name="work_corp_secret" password="True"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="o_form_label mt16">消息推送</div>
+                                <div class="content-group">
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_push_enabled"/>
+                                        <div class="col-8">
+                                            <field name="work_push_enabled"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_default_agent_id"/>
+                                        <div class="col-8">
+                                            <field name="work_default_agent_id"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="o_form_label mt16">回调配置</div>
+                                <div class="content-group">
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_receive_enabled"/>
+                                        <div class="col-8">
+                                            <field name="work_receive_enabled"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_token"/>
+                                        <div class="col-8">
+                                            <field name="work_token"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_aes_key"/>
+                                        <div class="col-8">
+                                            <field name="work_aes_key"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="o_form_label mt16">通讯录同步</div>
+                                <div class="content-group">
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_contact_sync_enabled"/>
+                                        <div class="col-8">
+                                            <field name="work_contact_sync_enabled"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_contact_secret"/>
+                                        <div class="col-8">
+                                            <field name="work_contact_secret" password="True"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-4 o_form_label" for="work_auto_sync_interval"/>
+                                        <div class="col-8">
+                                            <field name="work_auto_sync_interval"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

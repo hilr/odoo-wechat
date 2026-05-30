@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- WeChat Configuration Parameters -->
+        <record id="wechat_token_cache_ttl" model="ir.config_parameter">
+            <field name="key">wechat.token.cache_ttl</field>
+            <field name="value">7200</field>
+            <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+        </record>
+
+        <record id="wechat_message_keep_days" model="ir.config_parameter">
+            <field name="key">wechat.message.keep_days</field>
+            <field name="value">90</field>
+            <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+        </record>
+
+        <record id="wechat_api_retry_count" model="ir.config_parameter">
+            <field name="key">wechat.api.retry_count</field>
+            <field name="value">2</field>
+            <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="work_tag_list" model="ir.ui.view">
+        <field name="name">wechat.work.tag.list</field>
+        <field name="model">wechat.work.tag</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="tagid"/>
+                <field name="tagname"/>
+                <field name="tag_type"/>
+                <field name="user_count"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="work_tag_form" model="ir.ui.view">
+        <field name="name">wechat.work.tag.form</field>
+        <field name="model">wechat.work.tag</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="tagid"/>
+                        <field name="tagname"/>
+                        <field name="tag_type"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="标签成员">
+                            <field name="work_user_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

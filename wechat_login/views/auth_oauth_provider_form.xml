@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_auth_oauth_provider_form_wechat" model="ir.ui.view">
+        <field name="name">auth.oauth.provider.form.wechat</field>
+        <field name="model">auth.oauth.provider</field>
+        <field name="inherit_id" ref="auth_oauth.provider_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='oauth2']" position="after">
+                <group string="微信登录配置" name="wechat_config"
+                       invisible="provider_type != 'wechat'">
+                    <field name="wechat_app_id" invisible="provider_type != 'wechat'"/>
+                    <field name="wechat_app_secret" invisible="provider_type != 'wechat'"
+                           password="True"/>
+                    <field name="wechat_scope" invisible="provider_type != 'wechat'"/>
+                    <field name="wechat_login_enabled" invisible="provider_type != 'wechat'"/>
+                </group>
+            </xpath>
+            <field name="client_id" position="attributes">
+                <attribute name="invisible">provider_type == 'wechat'</attribute>
+            </field>
+            <field name="client_secret" position="attributes">
+                <attribute name="invisible">provider_type == 'wechat'</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

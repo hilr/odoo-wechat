@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="work_department_form" model="ir.ui.view">
+        <field name="name">wechat.work.department.form</field>
+        <field name="model">wechat.work.department</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="company_id"/>
+                            <field name="department_id"/>
+                            <field name="name"/>
+                            <field name="parent_id"/>
+                            <field name="order"/>
+                        </group>
+                        <group string="同步信息">
+                            <field name="active"/>
+                            <field name="sync_state"/>
+                            <field name="last_sync_time"/>
+                            <field name="last_error"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="full_path" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

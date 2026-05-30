@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 扫码登录会话列表 -->
+    <record id="wechat_login_qr_session_list" model="ir.ui.view">
+        <field name="name">wechat.login.qr.session.list</field>
+        <field name="model">wechat.login.qr.session</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="state_token"/>
+                <field name="state"/>
+                <field name="company_id"/>
+                <field name="scan_partner_id"/>
+                <field name="confirm_user_id"/>
+                <field name="create_date"/>
+                <field name="expire_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 扫码登录会话表单 -->
+    <record id="wechat_login_qr_session_form" model="ir.ui.view">
+        <field name="name">wechat.login.qr.session.form</field>
+        <field name="model">wechat.login.qr.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="state_token"/>
+                            <field name="state"/>
+                            <field name="redirect_url"/>
+                        </group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="create_date"/>
+                            <field name="expire_time"/>
+                            <field name="expire_seconds"/>
+                        </group>
+                    </group>
+                    <group string="扫码信息" name="scan_info">
+                        <group>
+                            <field name="scan_partner_id"/>
+                            <field name="scan_openid"/>
+                            <field name="scan_nickname"/>
+                            <field name="scan_time"/>
+                        </group>
+                        <group>
+                            <field name="confirm_user_id"/>
+                            <field name="confirm_time"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 设置表单：微信登录配置 -->
+    <record id="wechat_login_res_config_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.view.wechat.login</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-key="wechat_login">
+                    <h2>微信登录配置</h2>
+                    <div class="row mt16 o_settings_container" name="wechat_login_setting_container">
+                        <div class="col-12 col-lg-6">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="o_setting_right_pane">
+                                        <div class="o_form_label">OAuth 登录设置</div>
+                                        <div class="content-group">
+                                            <div class="row">
+                                                <label class="col-4 o_form_label" for="wechat_login_enabled"/>
+                                                <div class="col-8">
+                                                    <field name="wechat_login_enabled"/>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <label class="col-4 o_form_label" for="wechat_login_auto_bind"/>
+                                                <div class="col-8">
+                                                    <field name="wechat_login_auto_bind"/>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <label class="col-4 o_form_label" for="wechat_login_scope"/>
+                                                <div class="col-8">
+                                                    <field name="wechat_login_scope"/>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <label class="col-4 o_form_label" for="wechat_login_auto_redirect"/>
+                                                <div class="col-8">
+                                                    <field name="wechat_login_auto_redirect"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="o_form_label mt16">扫码登录设置</div>
+                                        <div class="content-group">
+                                            <div class="row">
+                                                <label class="col-4 o_form_label" for="wechat_qr_expire_seconds"/>
+                                                <div class="col-8">
+                                                    <field name="wechat_qr_expire_seconds"/>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <label class="col-4 o_form_label" for="wechat_qr_page_title"/>
+                                                <div class="col-8">
+                                                    <field name="wechat_qr_page_title"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="o_form_label mt16">登录后跳转</div>
+                                        <div class="content-group">
+                                            <div class="row">
+                                                <label class="col-4 o_form_label" for="wechat_login_redirect_url"/>
+                                                <div class="col-8">
+                                                    <field name="wechat_login_redirect_url" placeholder="留空跳转到主页"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

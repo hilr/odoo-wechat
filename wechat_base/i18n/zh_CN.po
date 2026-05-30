@@ -1,0 +1,426 @@
+# Chinese (Simplified) translation for wechat_base
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo WeChat Base\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: wechat_base
+#: model:res.company,wechat_app_id:wechat_base.res_company_1
+msgid "AppID"
+msgstr "AppID"
+
+#. module: wechat_base
+#: model:res.company,wechat_app_secret:wechat_base.res_company_1
+msgid "AppSecret"
+msgstr "AppSecret"
+
+#. module: wechat_base
+#: model:ir.module.module,summary:wechat_base.module_meta_information
+msgid "微信公众平台/企业微信基础集成模块"
+msgstr "微信公众平台/企业微信基础集成模块"
+
+#. module: wechat_base
+#: model:res.company,wechat_token:wechat_base.res_company_1
+msgid "Token"
+msgstr "Token"
+
+#. module: wechat_base
+#: model:res.company,wechat_token.description:wechat_base.res_company_1
+msgid "微信公众平台配置的消息校验Token"
+msgstr "微信公众平台配置的消息校验Token"
+
+#. module: wechat_base
+#: model:res.company,wechat_aes_key:wechat_base.res_company_1
+msgid "EncodingAESKey"
+msgstr "EncodingAESKey"
+
+#. module: wechat_base
+#: model:res.company,wechat_aes_key.description:wechat_base.res_company_1
+msgid "公众号消息加解密密钥(43位字符)"
+msgstr "公众号消息加解密密钥(43位字符)"
+
+#. module: wechat_base
+#: model:res.company,wechat_access_token:wechat_base.res_company_1
+msgid "Access Token"
+msgstr "Access Token"
+
+#. module: wechat_base
+#: model:res.company,wechat_token_expire:wechat_base.res_company_1
+msgid "Token过期时间"
+msgstr "Token过期时间"
+
+#. module: wechat_base
+#: model:res.company,wechat_token_auto_refresh:wechat_base.res_company_1
+msgid "自动刷新Token"
+msgstr "自动刷新Token"
+
+#. module: wechat_base
+#: model:ir.model,name:wechat_base.model_wechat_message
+msgid "WeChat Message"
+msgstr "微信消息"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__name
+msgid "Message Name"
+msgstr "消息名称"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__msgid
+msgid "Message ID"
+msgstr "消息ID"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__msgid.help
+msgid "WeChat message ID from the platform"
+msgstr "微信平台返回的消息ID"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__from_user
+msgid "From User"
+msgstr "发送者"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__from_user.help
+msgid "OpenID of the sender"
+msgstr "发送者的OpenID"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__to_user
+msgid "To User"
+msgstr "接收者"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__to_user.help
+msgid "OpenID of the recipient (usually the official account)"
+msgstr "接收者的OpenID（通常是公众号）"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__msg_type
+msgid "Message Type"
+msgstr "消息类型"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,msg_type:text
+msgid "文本消息"
+msgstr "文本消息"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,msg_type:image
+msgid "图片消息"
+msgstr "图片消息"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,msg_type:voice
+msgid "语音消息"
+msgstr "语音消息"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,msg_type:video
+msgid "视频消息"
+msgstr "视频消息"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,msg_type:shortvideo
+msgid "小视频消息"
+msgstr "小视频消息"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,msg_type:location
+msgid "位置消息"
+msgstr "位置消息"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,msg_type:link
+msgid "链接消息"
+msgstr "链接消息"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,msg_type:event
+msgid "事件消息"
+msgstr "事件消息"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__content
+msgid "Message Content"
+msgstr "消息内容"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__direction
+msgid "Direction"
+msgstr "方向"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,direction:inbound
+msgid "接收"
+msgstr "接收"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,direction:outbound
+msgid "发送"
+msgstr "发送"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__event_type
+msgid "Event Type"
+msgstr "事件类型"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__event_key
+msgid "Event Key"
+msgstr "事件Key"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__create_date
+msgid "Create Time"
+msgstr "创建时间"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__state
+msgid "State"
+msgstr "状态"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,state:pending
+msgid "待处理"
+msgstr "待处理"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,state:processing
+msgid "处理中"
+msgstr "处理中"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,state:done
+msgid "已完成"
+msgstr "已完成"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_message,state:failed
+msgid "处理失败"
+msgstr "处理失败"
+
+#. module: wechat_base
+#: model:ir.model,name:wechat_base.model_wechat_user_mixin
+msgid "WeChat User Mixin"
+msgstr "微信用户混入"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_openid
+msgid "OpenID"
+msgstr "OpenID"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_openid.help
+msgid "WeChat OpenID - unique identifier for the user in this official account"
+msgstr "微信OpenID - 用户在此公众号的唯一标识"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_unionid
+msgid "UnionID"
+msgstr "UnionID"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_unionid.help
+msgid "WeChat UnionID - unique identifier for the user across WeChat platforms"
+msgstr "微信UnionID - 用户在微信生态的唯一标识"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_subscribe
+msgid "关注状态"
+msgstr "关注状态"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_user_mixin,wechat_subscribe:subscribed
+msgid "已关注"
+msgstr "已关注"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_user_mixin,wechat_subscribe:unsubscribed
+msgid "未关注"
+msgstr "未关注"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_user_mixin,wechat_subscribe:never
+msgid "从未关注"
+msgstr "从未关注"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_subscribe_time
+msgid "关注时间"
+msgstr "关注时间"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_subscribe_scene
+msgid "关注场景"
+msgstr "关注场景"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_subscribe_scene.help
+msgid "关注场景值，如公众号二维码、搜索、名片等"
+msgstr "关注场景值，如公众号二维码、搜索、名片等"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_language
+msgid "语言"
+msgstr "语言"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_user_mixin,wechat_language:zh_CN
+msgid "简体中文"
+msgstr "简体中文"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_user_mixin,wechat_language:zh_TW
+msgid "繁体中文"
+msgstr "繁体中文"
+
+#. module: wechat_base
+#: model:ir.model.fields.selection,wechat_base,wechat_user_mixin,wechat_language:en
+msgid "英文"
+msgstr "英文"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_nickname
+msgid "昵称"
+msgstr "昵称"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_nickname.help
+msgid "用户的昵称（注意：此字段单独存储，不与其他字段同步）"
+msgstr "用户的昵称（注意：此字段单独存储，不与其他字段同步）"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_headimg
+msgid "头像URL"
+msgstr "头像URL"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_headimg.help
+msgid "用户头像URL"
+msgstr "用户头像URL"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_group_id
+msgid "用户组ID"
+msgstr "用户组ID"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_group_id.help
+msgid "用户在公众号中的分组ID"
+msgstr "用户在公众号中的分组ID"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_remark
+msgid "备注"
+msgstr "备注"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_user_mixin__wechat_remark.help
+msgid "用户备注"
+msgstr "用户备注"
+
+#. module: wechat_base
+#: model:ir.model,name:wechat_base.model_wechat_request_mixin
+msgid "WeChat Request Mixin"
+msgstr "微信请求混入"
+
+#. module: wechat_base
+#: model:ir.actions.act_window,name:wechat_base.wechat_message_action
+#: model:ir.ui.view,name:wechat_base.wechat_message_tree_view
+msgid "WeChat Messages"
+msgstr "微信消息"
+
+#. module: wechat_base
+#: model:ir.actions.act_window,name:wechat_base.wechat_config_action
+#: model:res.groups,name:wechat_base.group_wechat_user
+msgid "WeChat User"
+msgstr "微信用户"
+
+#. module: wechat_base
+#: model:res.groups,name:wechat_base.group_wechat_admin
+msgid "WeChat Administrator"
+msgstr "微信管理员"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__fail_reason
+msgid "Failure Reason"
+msgstr "失败原因"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__reply_msgid
+msgid "Reply Message ID"
+msgstr "回复消息ID"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__media_id
+msgid "Media ID"
+msgstr "媒体ID"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__media_url
+msgid "Media URL"
+msgstr "媒体URL"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__pic_url
+msgid "Picture URL"
+msgstr "图片URL"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__format
+msgid "Voice Format"
+msgstr "语音格式"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__recognition
+msgid "Speech Recognition"
+msgstr "语音识别"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__location_x
+msgid "Latitude"
+msgstr "纬度"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__location_y
+msgid "Longitude"
+msgstr "经度"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__scale
+msgid "Map Scale"
+msgstr "地图缩放比例"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__label
+msgid "Location Label"
+msgstr "位置标签"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__title
+msgid "Link Title"
+msgstr "链接标题"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__description
+msgid "Link Description"
+msgstr "链接描述"
+
+#. module: wechat_base
+#: model:ir.model.fields,field_description:wechat_base.field_wechat_message__url
+msgid "Link URL"
+msgstr "链接URL"

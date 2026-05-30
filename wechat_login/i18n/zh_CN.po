@@ -1,0 +1,163 @@
+# Chinese (Simplified) translation for wechat_login
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "WeChat Login 微信扫码登录"
+msgstr "WeChat Login 微信扫码登录"
+
+msgid "微信 OAuth 登录与 PC 端扫码登录"
+msgstr "微信 OAuth 登录与 PC 端扫码登录"
+
+msgid "启用微信登录"
+msgstr "启用微信登录"
+
+msgid "自动绑定已有用户"
+msgstr "自动绑定已有用户"
+
+msgid "开启后，若用户邮箱/手机已在 Odoo 存在，将自动绑定而非创建新用户"
+msgstr "开启后，若用户邮箱/手机已在 Odoo 存在，将自动绑定而非创建新用户"
+
+msgid "授权作用域"
+msgstr "授权作用域"
+
+msgid "静默授权 (snsapi_base) - 仅获取 openid"
+msgstr "静默授权 (snsapi_base) - 仅获取 openid"
+
+msgid "用户信息授权 (snsapi_userinfo) - 获取昵称头像等"
+msgstr "用户信息授权 (snsapi_userinfo) - 获取昵称头像等"
+
+msgid "授权后自动跳转"
+msgstr "授权后自动跳转"
+
+msgid "二维码有效期(秒)"
+msgstr "二维码有效期(秒)"
+
+msgid "扫码页标题"
+msgstr "扫码页标题"
+
+msgid "登录后跳转URL"
+msgstr "登录后跳转URL"
+
+msgid "AppID"
+msgstr "AppID"
+
+msgid "AppSecret"
+msgstr "AppSecret"
+
+msgid "微信 (WeChat)"
+msgstr "微信 (WeChat)"
+
+msgid "启用微信登录"
+msgstr "启用微信登录"
+
+msgid "扫码登录 (snsapi_login)"
+msgstr "扫码登录 (snsapi_login)"
+
+msgid "会话Token"
+msgstr "会话Token"
+
+msgid "唯一标识此会话的 token，二维码内容即为此值"
+msgstr "唯一标识此会话的 token，二维码内容即为此值"
+
+msgid "状态"
+msgstr "状态"
+
+msgid "等待扫码"
+msgstr "等待扫码"
+
+msgid "已扫码待确认"
+msgstr "已扫码待确认"
+
+msgid "已确认登录成功"
+msgstr "已确认登录成功"
+
+msgid "已过期"
+msgstr "已过期"
+
+msgid "已使用（已完成登录）"
+msgstr "已使用（已完成登录）"
+
+msgid "生成用户"
+msgstr "生成用户"
+
+msgid "扫码用户"
+msgstr "扫码用户"
+
+msgid "登录用户"
+msgstr "登录用户"
+
+msgid "公司"
+msgstr "公司"
+
+msgid "登录后跳转URL"
+msgstr "登录后跳转URL"
+
+msgid "创建时间"
+msgstr "创建时间"
+
+msgid "扫码时间"
+msgstr "扫码时间"
+
+msgid "确认时间"
+msgstr "确认时间"
+
+msgid "过期时间"
+msgstr "过期时间"
+
+msgid "有效期(秒)"
+msgstr "有效期(秒)"
+
+msgid "扫码OpenID"
+msgstr "扫码OpenID"
+
+msgid "扫码UnionID"
+msgstr "扫码UnionID"
+
+msgid "扫码昵称"
+msgstr "扫码昵称"
+
+msgid "微信登录配置"
+msgstr "微信登录配置"
+
+msgid "OAuth 登录设置"
+msgstr "OAuth 登录设置"
+
+msgid "扫码登录设置"
+msgstr "扫码登录设置"
+
+msgid "登录后跳转"
+msgstr "登录后跳转"
+
+msgid "最后微信登录时间"
+msgstr "最后微信登录时间"
+
+msgid "微信登录次数"
+msgstr "微信登录次数"
+
+msgid "记录用户通过微信登录的次数"
+msgstr "记录用户通过微信登录的次数"
+
+msgid "WeChat Login User"
+msgstr "WeChat 登录用户"
+
+msgid "可使用微信扫码登录 Odoo"
+msgstr "可使用微信扫码登录 Odoo"
+
+msgid "WeChat QR Session: 只能看自己的会话"
+msgstr "WeChat 扫码会话：只能看自己的会话"
+
+msgid "会话Token必须唯一"
+msgstr "会话Token必须唯一"
+
+msgid "微信登录：清理过期扫码会话"
+msgstr "微信登录：清理过期扫码会话"

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Payment Provider Form View -->
+        <record id="view_payment_provider_wechat_form" model="ir.ui.view">
+            <field name="name">payment.provider.wechat.form</field>
+            <field name="model">payment.provider</field>
+            <field name="inherit_id" ref="payment.provider_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='code']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+
+                <xpath expr="//group[@name='provider_credentials']" position="inside">
+                    <group string="WeChat Pay Configuration" name="wechat_config" invisible="code != 'wechat'">
+                        <group string="商户配置" name="wechat_merchant">
+                            <field name="wechat_mch_id" string="商户号(mch_id)"/>
+                            <field name="wechat_api_key" password="True"/>
+                            <field name="wechat_api_v3_key" password="True" string="API v3 Key"/>
+                        </group>
+                        <group string="证书配置" name="wechat_cert">
+                            <field name="wechat_cert_path" string="API证书路径"/>
+                            <field name="wechat_key_path" string="API私钥路径"/>
+                        </group>
+                        <group string="关联应用" name="wechat_app">
+                            <field name="wechat_app_id" string="公众号AppID"/>
+                            <field name="wechat_sub_appid" string="子商户AppID"/>
+                            <field name="wechat_sub_mch_id" string="子商户号"/>
+                        </group>
+                        <group string="支付模式" name="wechat_mode">
+                            <field name="wechat_sandbox_mode" string="沙箱模式"/>
+                            <field name="wechat_api_version" string="API版本"/>
+                            <field name="wechat_fee_type" string="币种" default="CNY"/>
+                            <field name="wechat_settle_type" string="结算方式"/>
+                        </group>
+                        <group string="支付方式" name="wechat_pay_types">
+                            <field name="wechat_enable_jsapi" string="启用JSAPI"/>
+                            <field name="wechat_enable_native" string="启用Native"/>
+                            <field name="wechat_enable_h5" string="启用H5"/>
+                            <field name="wechat_enable_app" string="启用APP"/>
+                        </group>
+                    </group>
+                    <group name="wechat_test">
+                        <button name="test_wechat_connection" string="测试连接" type="object" class="btn-primary"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

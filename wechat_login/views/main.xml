@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="qr_page" name="微信扫码登录">
+        <t t-call="web.login_layout">
+            <div class="row justify-content-center my-5">
+                <div class="col-lg-5">
+                    <div class="card shadow-sm">
+                        <div class="card-header text-center">
+                            <h3 class="mb-0">
+                                <i class="fa fa-qrcode text-success mr-2"/>
+                                <t t-esc="page_title"/>
+                            </h3>
+                        </div>
+                        <div class="card-body text-center">
+                            <!-- 二维码显示区域 -->
+                            <div id="qr_code_container" class="mb-4">
+                                <img t-attf-src="/wechat/login/qr/image?url={{ quote(qr_url) }}"
+                                     alt="微信扫码登录" class="img-fluid" style="max-width: 250px;"
+                                     id="qr_code_img"/>
+                            </div>
+
+                            <p class="text-muted small">
+                                <i class="fa fa-info-circle mr-1"/>
+                                使用微信扫描上方二维码
+                            </p>
+
+                            <!-- 状态显示 -->
+                            <div id="qr_status" class="mt-3">
+                                <t t-if="state == 'pending'">
+                                    <span class="badge badge-info">等待扫码...</span>
+                                </t>
+                            </div>
+
+                            <!-- 操作按钮 -->
+                            <div class="mt-3">
+                                <a t-attf-href="/web/login" class="btn btn-outline-secondary btn-sm">
+                                    返回登录页
+                                </a>
+                                <button class="btn btn-outline-primary btn-sm" onclick="location.reload()">
+                                    <i class="fa fa-refresh mr-1"/>刷新二维码
+                                </button>
+                            </div>
+
+                            <hr class="my-4"/>
+
+                            <!-- 说明 -->
+                            <p class="small text-muted mb-0">
+                                扫码后点击「确认登录」即可完成操作。
+                                二维码有效期：<t t-esc="expire_seconds"/>秒
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                // 轮询扫码状态
+                (function() {
+                    var pollInterval;
+                    var state = "<t t-esc='state'/>";
+                    var sessionId = "<t t-esc='session_id'/>";
+
+                    function poll() {
+                        fetch('/wechat/login/qr/poll?session_id=' + encodeURIComponent(sessionId))
+                            .then(function(r) { return r.json(); })
+                            .then(function(data) {
+                                if (data.state === 'confirmed') {
+                                    clearInterval(pollInterval);
+                                    // 登录成功，跳转
+                                    window.location.href = data.redirect_url || '/web';
+                                } else if (data.state === 'scanned') {
+                                    document.getElementById('qr_status').innerHTML =
+                                        '<span class="badge badge-warning">已在手机上确认，请在手机上操作</span>';
+                                } else if (data.state === 'expired') {
+                                    clearInterval(pollInterval);
+                                    document.getElementById('qr_status').innerHTML =
+                                        '<span class="badge badge-danger">二维码已过期，请刷新重试</span>';
+                                }
+                            })
+                            .catch(function() {});
+                    }
+
+                    // 每2秒轮询一次
+                    pollInterval = setInterval(poll, 2000);
+                })();
+            </script>
+        </t>
+    </template>
+
+    <!-- 扫码确认页面（微信内置浏览器内显示） -->
+    <template id="qr_confirm" name="扫码登录确认">
+        <t t-call="web.layout">
+            <t t-set="title">确认登录 - 微信扫码登录</t>
+            <div class="o_identity_login container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <img src="/web/image/res.users/<t t-esc="user.id"/>/image_128"
+                                     class="rounded-circle mb-3"
+                                     style="width: 80px; height: 80px; object-fit: cover;"
+                                     t-if="session.scan_partner_id and session.scan_partner_id.user_ids"
+                                     onerror="this.style.display='none'"/>
+
+                                <h4 class="mb-3">确认登录 Odoo</h4>
+                                <p class="text-muted">
+                                    微信昵称：<t t-esc="session.scan_nickname or session.scan_partner_id.name or '匿名用户'"/>
+                                </p>
+                                <hr/>
+
+                                <form method="post" action="/wechat/login/qr/confirm">
+                                    <input type="hidden" name="state" t-att-value="state"/>
+                                    <button type="submit" class="btn btn-success btn-block btn-lg">
+                                        <i class="fa fa-check mr-2"/>确认登录
+                                    </button>
+                                </form>
+
+                                <div class="mt-3">
+                                    <a href="/" class="text-muted small">取消，返回首页</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- 登录成功页面 -->
+    <template id="login_success" name="微信登录成功">
+        <t t-call="web.layout">
+            <t t-set="title">登录成功</t>
+            <div class="o_identity_login container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <div class="text-success mb-3">
+                                    <i class="fa fa-check-circle-o fa-4x"/>
+                                </div>
+                                <h4 class="text-success">登录成功</h4>
+                                <p class="text-muted">
+                                    欢迎，<t t-esc="user.name if user else '用户'"/>！
+                                </p>
+                                <div class="mt-4">
+                                    <a t-attf-href="{{ redirect_url or '/web' }}"
+                                       class="btn btn-primary">
+                                        进入系统 <i class="fa fa-arrow-right ml-2"/>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- 二维码失效页面 -->
+    <template id="qr_error" name="二维码失效">
+        <t t-call="web.layout">
+            <t t-set="title">二维码已失效</t>
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-4 text-center">
+                        <div class="text-warning mb-3">
+                            <i class="fa fa-exclamation-triangle fa-4x"/>
+                        </div>
+                        <h4>二维码已失效</h4>
+                        <p class="text-muted" t-esc="message"/>
+                        <a href="/wechat/login/qr" class="btn btn-primary mt-3">
+                            重新扫码
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- 二维码图片生成路由 -->
+    <record id="qr_image_route" model="ir.ui.view">
+        <field name="name">qr_image_route</field>
+        <field name="type">qweb</field>
+        <field name="inherit_id" ref="web.login_layout"/>
+    </record>
+</odoo>

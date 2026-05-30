@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mass Message List View -->
+    <record id="wechat_mp_mass_message_list" model="ir.ui.view">
+        <field name="name">wechat.mp.mass.message.list</field>
+        <field name="model">wechat.mp.mass.message</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="msg_type"/>
+                <field name="scheduled_date"/>
+                <field name="sent_date"/>
+                <field name="state"/>
+                <field name="stats_total"/>
+                <field name="stats_open"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Mass Message Form View -->
+    <record id="wechat_mp_mass_message_form" model="ir.ui.view">
+        <field name="name">wechat.mp.mass.message.form</field>
+        <field name="model">wechat.mp.mass.message</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="state" readonly="1"/>
+                        </group>
+                        <group string="消息内容">
+                            <field name="msg_type"/>
+                            <field name="content" nolabel="1"
+                                   invisible="msg_type not in ['text', 'image', 'voice']"/>
+                            <field name="media_id" nolabel="1"
+                                   invisible="msg_type in ['text']"/>
+                            <field name="title"
+                                   invisible="msg_type not in ['video', 'news']"/>
+                            <field name="description" nolabel="1"
+                                   invisible="msg_type not in ['video', 'news']"/>
+                        </group>
+                    </group>
+
+                    <group string="发送设置">
+                        <group>
+                            <field name="scheduled_date"/>
+                            <field name="user_filter" placeholder="[['wechat_subscribe', '=', 'subscribed']]"/>
+                        </group>
+                    </group>
+
+                    <group string="发送统计" colspan="2">
+                        <group>
+                            <field name="stats_total" readonly="1"/>
+                            <field name="stats_open" readonly="1"/>
+                            <field name="stats_clicks" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="sent_date" readonly="1"/>
+                            <field name="msg_id" readonly="1"/>
+                            <field name="error_msg" readonly="1" invisible="state != 'failed'"/>
+                        </group>
+                    </group>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                    </div>
+                </sheet>
+
+                <footer>
+                    <button name="action_send" string="立即发送" type="object"
+                            class="btn-primary" invisible="state not in ['draft', 'scheduled']"/>
+                    <button name="action_retry" string="重试" type="object"
+                            invisible="state != 'failed'"/>
+                    <button string="取消" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View for Mass Messages -->
+    <record id="wechat_mp_mass_message_search" model="ir.ui.view">
+        <field name="name">wechat.mp.mass.message.search</field>
+        <field name="model">wechat.mp.mass.message</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company_id"/>
+                <filter string="草稿" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="发送中" name="sending" domain="[('state', '=', 'sending')]"/>
+                <filter string="已发送" name="sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="发送失败" name="failed" domain="[('state', '=', 'failed')]"/>
+                <group expand="0" string="分组">
+                    <filter string="公司" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="状态" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action for Mass Messages -->
+    <record id="wechat_mp_mass_message_action" model="ir.actions.act_window">
+        <field name="name">群发消息</field>
+        <field name="res_model">wechat.mp.mass.message</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                还没有群发消息
+            </p>
+            <p>
+                创建群发消息，向所有关注用户发送通知。
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu for Mass Messages -->
+    <menuitem id="wechat_mp_mass_message_menu"
+              name="群发消息"
+              parent="wechat_base.wechat_menu_root"
+              action="wechat_mp_mass_message_action"
+              sequence="50"/>
+</odoo>

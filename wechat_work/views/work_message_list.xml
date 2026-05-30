@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="work_message_list" model="ir.ui.view">
+        <field name="name">wechat.work.message.list</field>
+        <field name="model">wechat.work.message</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="msgid"/>
+                <field name="msg_type"/>
+                <field name="content"/>
+                <field name="state"/>
+                <field name="sent_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="work_message_form" model="ir.ui.view">
+        <field name="name">wechat.work.message.form</field>
+        <field name="model">wechat.work.message</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="msgid"/>
+                            <field name="msg_type"/>
+                            <field name="safe"/>
+                            <field name="agent_id"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="sent_time"/>
+                            <field name="error_msg"/>
+                        </group>
+                    </group>
+                    <field name="content"/>
+                    <group>
+                        <field name="user_ids"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Message Rule List View -->
+    <record id="wechat_mp_message_rule_list" model="ir.ui.view">
+        <field name="name">wechat.mp.message.rule.list</field>
+        <field name="model">wechat.mp.message.rule</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="keyword"/>
+                <field name="match_type"/>
+                <field name="reply_type"/>
+                <field name="active"/>
+                <field name="reply_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Message Rule Form View -->
+    <record id="wechat_mp_message_rule_form" model="ir.ui.view">
+        <field name="name">wechat.mp.message.rule.form</field>
+        <field name="model">wechat.mp.message.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="基本信息">
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="匹配规则">
+                            <field name="keyword"/>
+                            <field name="match_type"/>
+                            <field name="reply_type"/>
+                        </group>
+                    </group>
+                    <group string="回复内容">
+                        <field name="reply_content" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="高级设置" colspan="2">
+                        <group>
+                            <field name="media_id"/>
+                            <field name="thumb_media_id"/>
+                        </group>
+                        <group>
+                            <field name="title"/>
+                            <field name="url"/>
+                        </group>
+                    </group>
+                    <group string="描述">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <group>
+                        <field name="sequence"/>
+                        <field name="reply_count" readonly="1"/>
+                        <field name="last_trigger_time" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View for Message Rules -->
+    <record id="wechat_mp_message_rule_search" model="ir.ui.view">
+        <field name="name">wechat.mp.message.rule.search</field>
+        <field name="model">wechat.mp.message.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="keyword"/>
+                <field name="company_id"/>
+                <filter string="启用" name="active" domain="[('active', '=', True)]"/>
+                <filter string="禁用" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="分组">
+                    <filter string="公司" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="匹配方式" name="group_match_type" context="{'group_by': 'match_type'}"/>
+                    <filter string="回复类型" name="group_reply_type" context="{'group_by': 'reply_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action for Message Rules -->
+    <record id="wechat_mp_message_rule_action" model="ir.actions.act_window">
+        <field name="name">关键字回复规则</field>
+        <field name="res_model">wechat.mp.message.rule</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                还没有关键字回复规则
+            </p>
+            <p>
+                创建关键字回复规则，当用户发送特定关键字时自动回复。
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu for Message Rules -->
+    <menuitem id="wechat_mp_message_rule_menu"
+              name="关键字回复"
+              parent="wechat_base.wechat_menu_root"
+              action="wechat_mp_message_rule_action"
+              sequence="20"/>
+</odoo>

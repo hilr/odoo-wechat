@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ResConfigSettings Form View for WeChat MP -->
+    <record id="res_config_settings_view_form_wechat_mp" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.wechat.mps</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div data-key="wechat_mp" class="app_settings_block" data-string="微信公众号">
+                    <h2>微信公众号设置</h2>
+
+                    <div class="row mt16 o_settings_container">
+                        <!-- 自动回复设置 -->
+                        <div class="col-12 col-lg-6">
+                            <div class="row">
+                                <label class="col-6 o_form_label" for="mp_auto_reply_enabled"/>
+                                <div class="col-6">
+                                    <widget name="switch_widget" type="toggle_boolean"/>
+                                    <field name="mp_auto_reply_enabled" class="o_boolean_switch"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <div class="row">
+                                <label class="col-6 o_form_label" for="mp_keywords_reply_enabled"/>
+                                <div class="col-6">
+                                    <field name="mp_keywords_reply_enabled" class="o_boolean_switch"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6">
+                            <div class="row">
+                                <label class="col-6 o_form_label" for="mp_auto_reply_text"/>
+                                <div class="col-6">
+                                    <field name="mp_auto_reply_text" placeholder="您好，请问有什么可以帮您？"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6">
+                            <div class="row">
+                                <label class="col-6 o_form_label" for="mp_menu_enabled"/>
+                                <div class="col-6">
+                                    <field name="mp_menu_enabled" class="o_boolean_switch"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <div class="row">
+                                <label class="col-6 o_form_label" for="mp_template_message_enabled"/>
+                                <div class="col-6">
+                                    <field name="mp_template_message_enabled" class="o_boolean_switch"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6">
+                            <div class="row">
+                                <label class="col-6 o_form_label" for="mp_default_template_id"/>
+                                <div class="col-6">
+                                    <field name="mp_default_template_id" placeholder="模板ID"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6">
+                            <div class="row">
+                                <label class="col-6 o_form_label" for="mp_log_messages"/>
+                                <div class="col-6">
+                                    <field name="mp_log_messages" class="o_boolean_switch"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <div class="row">
+                                <label class="col-6 o_form_label" for="mp_auto_subscribe"/>
+                                <div class="col-6">
+                                    <field name="mp_auto_subscribe" class="o_boolean_switch"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

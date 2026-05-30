@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 定时同步任务 -->
+    <record id="ir_cron_wechat_work_department_sync" model="ir.cron">
+        <field name="name">企业微信：同步部门</field>
+        <field name="model_id" ref="model_wechat_work_department"/>
+        <field name="state">code</field>
+        <field name="code">model._sync_from_wechat()</field>
+        <field name="interval_number">60</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">False</field>
+        <field name="numbercall">-1</field>
+    </record>
+
+    <record id="ir_cron_wechat_work_user_sync" model="ir.cron">
+        <field name="name">企业微信：同步成员</field>
+        <field name="model_id" ref="model_wechat_work_user"/>
+        <field name="state">code</field>
+        <field name="code">model._sync_from_wechat()</field>
+        <field name="interval_number">60</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">False</field>
+        <field name="numbercall">-1</field>
+    </record>
+
+    <record id="ir_cron_wechat_work_external_contact_sync" model="ir.cron">
+        <field name="name">企业微信：同步外部联系人</field>
+        <field name="model_id" ref="model_wechat_work_external_contact"/>
+        <field name="state">code</field>
+        <field name="code">model._sync_from_wechat()</field>
+        <field name="interval_number">120</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">False</field>
+        <field name="numbercall">-1</field>
+    </record>
+</odoo>
