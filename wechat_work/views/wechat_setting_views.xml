@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 企业微信配置表单 -->
+    <record id="wechat_setting_form" model="ir.ui.view">
+        <field name="name">wechat.setting.form</field>
+        <field name="model">wechat.setting</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="配置名称（如：主企业微信）"/>
+                        </h1>
+                    </div>
+
+                    <!-- 凭证信息 -->
+                    <group name="corp_credentials" string="企业凭证">
+                        <group>
+                            <field name="active"/>
+                            <field name="company_id"/>
+                            <field name="wechat_corp_id" password="False"/>
+                            <field name="wechat_agent_id"/>
+                            <field name="wechat_secret" password="False"/>
+                        </group>
+                        <group>
+                            <field name="wechat_callback_enabled"/>
+                            <field name="wechat_token"
+                                   invisible="wechat_callback_enabled == False"/>
+                            <field name="wechat_aes_key"
+                                   invisible="wechat_callback_enabled == False"/>
+                        </group>
+                    </group>
+
+                    <!-- 回调 URL 显示 -->
+                    <group name="callback_url" string="回调地址">
+                        <p class="text-muted">
+                            将以下 URL 配置到企业微信管理后台 → 应用 → 接收消息 → 设置应用回调地址
+                        </p>
+                        <div class="alert alert-info">
+                            <code style="word-break:break-all;">
+                                <field name="company_id" nolabel="1"/>: <b><span id="callback_url_display">/wechat/work/callback/</span><field name="company_id" nolabel="1"/></b>
+                            </code>
+                        </div>
+                        <button name="get_callback_url" string="复制回调地址" type="object"
+                                class="btn btn-sm btn-secondary"/>
+                    </group>
+
+                    <!-- 通讯录同步 -->
+                    <group name="sync_config" string="通讯录同步">
+                        <group>
+                            <field name="wechat_contact_secret" password="False"
+                                   help="在「通讯录 → 接收消息」中开启后获取的Secret"/>
+                            <field name="wechat_sync_enabled"/>
+                            <field name="wechat_auto_sync" invisible="wechat_sync_enabled == False"/>
+                            <field name="wechat_sync_interval"
+                                   invisible="wechat_sync_enabled == False"/>
+                        </group>
+                        <group>
+                            <field name="wechat_create_users"
+                                   string="同步时创建Odoo用户"/>
+                            <field name="wechat_default_password"
+                                   invisible="wechat_create_users == False"
+                                   password="True"/>
+                        </group>
+                    </group>
+
+                    <!-- JS SDK 验证文件（自建应用需配置可信域名） -->
+                    <group name="js_sdk" string="JS SDK 验证文件">
+                        <group>
+                            <field name="wechat_js_sdk_file_name"
+                                   placeholder="如：WWAAA"/>
+                            <field name="wechat_js_sdk_file"
+                                   filename="wechat_js_sdk_file_name"
+                                   widget="binary"/>
+                            <p class="text-muted">上传企业微信生成的 TXT 验证文件，用于配置可信域名</p>
+                        </group>
+                    </group>
+
+                    <!-- 操作按钮 -->
+                    <footer>
+                        <button name="action_sync_now" string="立即同步" type="object"
+                                class="btn-primary" icon="fa-refresh"/>
+                        <button string="保存" class="btn-primary" special="save"/>
+                        <button string="取消" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 企业微信配置列表 -->
+    <record id="wechat_setting_list" model="ir.ui.view">
+        <field name="name">wechat.setting.list</field>
+        <field name="model">wechat.setting</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="active" widget="boolean_toggle"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="wechat_corp_id"/>
+                <field name="wechat_callback_enabled" widget="boolean_toggle"/>
+                <field name="wechat_sync_enabled" widget="boolean_toggle"/>
+                <field name="wechat_create_users" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 菜单 -->
+    <menuitem id="menu_wechat_work_root"
+              name="企业微信"
+              parent="base.menu_administration"
+              sequence="85"/>
+    <menuitem id="menu_wechat_work_setting"
+              name="配置"
+              parent="menu_wechat_work_root"
+              action="wechat_work.action_wechat_setting"/>
+    <menuitem id="menu_wechat_work_department"
+              name="部门"
+              parent="menu_wechat_work_root"
+              action="wechat_work.action_wechat_work_department"/>
+    <menuitem id="menu_wechat_work_user"
+              name="成员"
+              parent="menu_wechat_work_root"
+              action="wechat_work.action_wechat_work_user"/>
+    <menuitem id="menu_wechat_work_external_contact"
+              name="外部联系人"
+              parent="menu_wechat_work_root"
+              action="wechat_work.action_wechat_work_external_contact"/>
+    <menuitem id="menu_wechat_work_message"
+              name="消息记录"
+              parent="menu_wechat_work_root"
+              action="wechat_work.action_wechat_work_message"/>
+
+</odoo>

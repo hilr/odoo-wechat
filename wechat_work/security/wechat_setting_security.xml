@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 企业微信管理员：可管理配置和同步 -->
+        <record id="group_wechat_work_admin" model="res.groups">
+            <field name="name">WeChat Work Admin</field>
+            <field name="comment">可管理企业微信配置和通讯录同步</field>
+        </record>
+        <!-- 普通用户：可查看部门、成员和消息 -->
+        <record id="group_wechat_work_user" model="res.groups">
+            <field name="name">WeChat Work User</field>
+            <field name="comment">可查看企业微信部门、成员和消息记录</field>
+        </record>
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_wechat_work_user'))]"/>
+        </record>
+        <record id="base.group_system" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_wechat_work_admin'))]"/>
+        </record>
+
+        <!-- 记录规则 -->
+        <record id="wechat_setting_rule_company" model="ir.rule">
+            <field name="name">企业微信配置：按公司过滤</field>
+            <field name="model_id" ref="model_wechat_setting"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

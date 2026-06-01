@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 部门同步向导 -->
+    <record id="wechat_sync_department_form" model="ir.ui.view">
+        <field name="name">wechat.sync.department.form</field>
+        <field name="model">wechat.sync.department</field>
+        <field name="arch" type="xml">
+            <form string="同步企业微信部门">
+                <p>即将同步企业微信部门数据到 Odoo。</p>
+                <group>
+                    <field name="company_id"/>
+                </group>
+                <footer>
+                    <button name="action_sync" string="立即同步" type="object" class="btn-primary"/>
+                    <button string="取消" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="wechat_sync_department_action" model="ir.actions.act_window">
+        <field name="name">同步部门</field>
+        <field name="res_model">wechat.sync.department</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- 成员同步向导 -->
+    <record id="wechat_sync_employee_form" model="ir.ui.view">
+        <field name="name">wechat.sync.employee.form</field>
+        <field name="model">wechat.sync.employee</field>
+        <field name="arch" type="xml">
+            <form string="同步企业微信成员">
+                <p>即将同步企业微信成员数据到 Odoo（后台执行，不会卡界面）。</p>
+                <group>
+                    <group>
+                        <field name="company_id"/>
+                    </group>
+                </group>
+                <group string="用户创建选项" name="user_options">
+                    <field name="also_create_users"/>
+                    <field name="default_password"
+                           invisible="also_create_users == False"
+                           password="True"/>
+                </group>
+                <footer>
+                    <button name="action_sync" string="开始同步" type="object" class="btn-primary"/>
+                    <button string="取消" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="wechat_sync_employee_action" model="ir.actions.act_window">
+        <field name="name">同步成员</field>
+        <field name="res_model">wechat.sync.employee</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>
